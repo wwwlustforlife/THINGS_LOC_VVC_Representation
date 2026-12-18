@@ -37,3 +37,22 @@ THINGS_LOC_VVC_Representation/
 ├── phase2/                    # Phase 2 完备性审计 (反向解码 / V1 RDM / RBF 审计)
 ├── phase3/                    # Stage 3 结构辨识 (CV-PLS / rCCA / 流形 / 聚类)
 └── phase4/                    # Phase 4 视觉/语言归因、长尾消融与两步正交增量
+```
+
+
+## 复现指南
+
+1. **环境安装**：
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **核心流水线脚本**（按序执行）：
+   * `code/stage3_utils.py`：对偶核函数、数学加速与单元测试库
+   * `code/stage3_step1_axes.py`：全 3 对配对线性轴提取、局部 k-NN 与第 3 被试泛化验证
+   * `code/stage3_step2_manifold.py`：非线性流形检验与前置 Unit-L2 模长消融
+   * `code/stage3_step3_clustering.py`：向量化快速 Ward / KMeans 双门槛聚类与非高斯性体检
+   * `code/phase4_unified_attribution.py`：竞争模型归因、两步增量与 THINGS-66 命名检验
+
+
+
+
