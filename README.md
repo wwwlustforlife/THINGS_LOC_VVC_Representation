@@ -1,58 +1,95 @@
-# 人类客体皮层（LOC vs VVC）剥离视觉与显性分类后的三被试跨被试残余表征研究（V2）
+# Human Object Cortex Residual Representations (LOC vs. VVC)
+
+**剥离视觉与显性分类后，人类客体皮层是否仍存在跨被试可泛化的隐含语义表征？**
+
+本项目基于 **THINGS-fMRI** 数据库（3 名被试 × 720 概念 × 12 张自然图像），聚焦外侧枕叶复合体（LOC）与腹侧视觉复合体（VVC），通过嵌套分块岭回归剥离 V1、DINOv2 与 THINGS-53，再对残余跨被试表征几何进行自下而上的结构辨识与多层次竞争模型归因。
+
+> 📄 **完整技术报告、统计细节与讨论见 [REPORT.md](./REPORT.md)**
 
 ---
 
-## 摘要
+## 核心发现
 
-本项目检验核心科学假说：**在人类负责客体表征的核心脑区中，严格剥离初级视觉（`V1`）、无文本标签自监督高级视觉（`DINOv2` 三层）以及显性上位名词分类标签（`THINGS-53`）之后，是否还存在跨被试可泛化的、超越已知视觉模型的隐含非视觉语义表征？**
-
-相较于第一版（V1）在宽泛颞下回（`IT`）双被试上的探索，本项目（V2）完成三大升级：
-1. **脑区精细化与双通路对照**：聚焦通用客体功能定位区 **`LOC`（`lLOC | rLOC`）** 与更靠前腹侧高阶区 **`glasser-VVC`（腹侧视觉复合体）**；实测排除了信噪比接近 0 的前额叶（PFC）与前颞叶（ATL）。
-2. **三被试跨人验证与试次严格对齐**：扩展至完整三位被试（`sub-01`, `sub-02`, `sub-03`），且严格筛选 `trial_type == 'train'`（720 物体概念 × 每概念 12 张不同自然照片取平均，与深度视觉网络提取完全对齐）。
-3. **多层次竞争视觉模型手术刀式归因**：引入 **`ResNet50 L1-L4`**、**`CLIP-ViT-L/14 (Image & Text)`**、**物理图像统计**及**非线性视觉 RBF 检验**，采用无核权重稀释的两步正交增量框架。
-
-**核心结论**：
-* **剥离完备性成立**：Phase 1 剥离解释了 `LOC` 约 **`94.1%~94.9%`**、`VVC` 约 **`88.2%~92.7%`** 的跨被试共享方差；Phase 2 反向解码（`THINGS-53` 全部 0/53 类、`DINOv2/V1` PC 全部负 $R^2$）、去均值 `V1` RDM（$p \ge 0.77$）与 RBF 非线性审计（额外 $R^2 < 0$）全部高标准通过。
-* **两区结构分化（连续渐变，无弯曲流形无离散簇）**：
-  * **`LOC`**：稳健存在 **2 条跨 3 人复现的 `CV-PLS` 共享主轴**（`r2 > 0` 核心区为 4 条，第 3 被试留出独立预测均 $p=0.001$）与 **4~9 维分布式 `CV-rCCA` 线性子空间**（局部 $k=5$ 邻域富集达 `2.18x~2.95x`，扣除线性轴后仍余 `1.50x` 弱共性，其中 `rCCA Dim 3/9` 含显著重尾尖峰）；
-  * **`VVC`**：残余信号收敛至 **1 条跨 3 人稳定的单维轴**（与 `LOC Axis 1` 高度共线 $r=-0.8101$），扣除重叠边界体素后纯非重叠 `VVC` 残余微弱（$r=0.016\sim 0.019$），且无多维结构或重尾；
-  * 两区均不存在弯曲非线性流形（带宽退化至线性极限），也不存在离散聚类（双门槛聚类全部判定为 `continuous_gradient_not_discrete`）。
-* **语义归因否决**：
-  * 控制有监督视觉（`ResNet50_L3L4`）或 `CLIP_Image` 后，`LOC` 原本显著命中的 `8~10 / 66` 个 `THINGS-66` 行为维度全部归零（`0 / 66`）；在 `VVC` 上唯有 `CLIP_Image` 独领风骚（$R^2 = +0.0671$ vs `CLIP_Text = +0.0049`），证实起作用的是图像视觉细节而非语言对齐；
-  * 两步正交增量下，`THINGS-66`、`SBERT`、`CLIP-Text` 超越视觉模型的独特语义增量严格为负；剥离全部视觉与语义模型后，约 **`93%+`** 的全脑区跨被试 RDM 结构依然留存；且跨 3 被试留存轴的核心极端词在肉眼定性盲审下高度异质，无可命名的高阶概念语义主题。
-  * **总结**：客体皮层剥离视觉与显性分类后确有稳健连续线性共享表征，但现有证据不支持其属于标准语言或行为语义；其主体极可能反映了同刺激照片触发的中高层图像物理细节共鸣或皮层固有的非语言功能组织。
+- **剥离完备性成立**：Phase 1 解释了 LOC 约 **94.1%–94.9%**、VVC 约 **88.2%–92.7%** 的跨被试共享 RDM 方差；Phase 2 反向解码（THINGS-53 全部 0/53、DINOv2/V1 主成分样本外 $R^2<0$）、去均值 V1 RDM 与 RBF 核审计全部通过。
+- **残余几何稳健但连续无簇**：LOC 存在 **2 条跨被试 CV-PLS 共享主轴**（核心区 4 条）与 **4–9 维分布式 rCCA 线性方向**，第 3 被试留出预测 $p=0.000999$；VVC 收敛为 **1 条单维轴**，与 LOC Axis 1 共线（$r=-0.8101$）。两区均为连续梯度，无离散聚类、无弯曲非线性流形。
+- **非语言语义归因被否决**：控制 ResNet50_L3L4 或 CLIP_Image 后，LOC 原本显著命中的 8–10/66 个 THINGS-66 行为维度全部归零；THINGS-66、SBERT、CLIP-Text 的两步正交独立增量严格为负。
+- **残余主体最可能来源**：剥离全部视觉与语义模型后约 **93%+** 的跨被试 RDM 结构仍留存，但核心极端词高度异质、无可命名高阶概念主题；更可能反映**同刺激照片触发的中高层图像物理细节/构图上下文**，或皮层固有的非语言生态组织拓扑。
 
 ---
 
-## 目录结构说明
+## 分析流水线
+
+```mermaid
+flowchart TD
+    A[Phase 0<br/>uniqueID 对齐与满秩校验] --> B[Phase 1<br/>嵌套 5折 Banded Ridge 联合剥离<br/>V1 + DINOv2 + THINGS-53]
+    B --> C[Phase 2<br/>三重完备性审计<br/>反向解码 / V1 RDM / RBF]
+    C --> D[Stage 3<br/>CV-PLS / CV-rCCA 几何辨识<br/>流形与聚类证伪]
+    D --> E[Phase 4<br/>ResNet50 / CLIP / THINGS-66 / SBERT<br/>两步正交增量归因]
+```
+
+---
+
+## 仓库结构
 
 ```text
 THINGS_LOC_VVC_Representation/
-├── README.md                  # 本项目终期研究报告与复现指南
-├── requirements.txt           # Python 环境依赖快照
-├── code/                      # 核心分析流水线脚本 (Phase 0 - Phase 4)
+├── README.md
+├── REPORT.md                  # 完整学术研究报告
+├── requirements.txt
+├── code/
+│   ├── stage3_utils.py
+│   ├── stage3_step1_axes.py
+│   ├── stage3_step2_manifold.py
+│   ├── stage3_step3_clustering.py
+│   └── phase4_unified_attribution.py
 ├── data/metadata/             # 720 概念刺激与对齐轻量元数据
-├── phase0/                    # Phase 0 对齐与数据规范产物
-├── phase1/                    # Phase 1 LOC vs VVC 三被试剥离回归与诊断
-├── phase2/                    # Phase 2 完备性审计 (反向解码 / V1 RDM / RBF 审计)
-├── phase3/                    # Stage 3 结构辨识 (CV-PLS / rCCA / 流形 / 聚类)
-└── phase4/                    # Phase 4 视觉/语言归因、长尾消融与两步正交增量
+├── phase0/                    # uniqueID 对齐产物与满秩校验报告
+├── phase1/                    # LOC vs VVC 剥离回归与诊断
+├── phase2/                    # 完备性审计表
+├── phase3/
+│   ├── figures/
+│   └── sub01_vs_sub02/
+└── phase4/
+    ├── figures/
+    └── axis_semantics/
 ```
 
+---
 
-## 复现指南
+## 快速复现
 
-1. **环境安装**：
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **核心流水线脚本**（按序执行）：
-   * `code/stage3_utils.py`：对偶核函数、数学加速与单元测试库
-   * `code/stage3_step1_axes.py`：全 3 对配对线性轴提取、局部 k-NN 与第 3 被试泛化验证
-   * `code/stage3_step2_manifold.py`：非线性流形检验与前置 Unit-L2 模长消融
-   * `code/stage3_step3_clustering.py`：向量化快速 Ward / KMeans 双门槛聚类与非高斯性体检
-   * `code/phase4_unified_attribution.py`：竞争模型归因、两步增量与 THINGS-66 命名检验
+```bash
+# 环境
+python >= 3.10
+pip install -r requirements.txt
 
+# 按序运行核心分析
+python code/stage3_utils.py
+python code/stage3_step1_axes.py
+python code/stage3_step2_manifold.py
+python code/stage3_step3_clustering.py
+python code/phase4_unified_attribution.py
+```
 
+> 特征提取阶段依赖：`torch`、`torchvision`、`transformers`、`sentence-transformers`。
 
+---
 
+## 数据来源与合规声明
+
+- 神经影像数据来自 **THINGS-fMRI**（Hebart et al., 2023, *eLife*）。
+- 仓库**不包含**受版权保护的原始自然刺激图像（`.jpg`）及体积过大的单被试原始体素时间序列文件；仅提供脱敏派生特征、残差矩阵、统计结果与复现代码。
+- 使用时请遵循 THINGS 数据库原始许可协议。
+
+## 引用
+
+如使用本仓库代码或派生结果，请同时引用 THINGS-fMRI 原始文献及本项目：
+
+```bibtex
+@article{hebart2023things,
+  title={THINGS-data, a multimodal collection of large-scale datasets for investigating object representations in human brain and behavior},
+  author={Hebart, Martin N and others},
+  journal={eLife},
+  year={2023}
+}
+```
