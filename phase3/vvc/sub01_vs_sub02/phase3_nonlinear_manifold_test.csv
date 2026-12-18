@@ -1,0 +1,5 @@
+﻿roi,pair,state,unit_l2,linear_rcca_r1,linear_p,rbf_kcca_r1,rbf_p,delta_rbf_minus_lin,delta_p,perm_status
+vvc,sub01_vs_sub02,phase1_residual,False,0.30863142475484573,,0.30778974721720853,,-0.0008416775376371977,,skipped_delta_le_0.01
+vvc,sub01_vs_sub02,linear_deflated,False,0.06773256448650936,,0.07466719030450909,,0.006934625817999737,,skipped_delta_le_0.01
+vvc,sub01_vs_sub02,phase1_residual_unit_l2,True,0.3065329453839666,,0.307052653627726,,0.0005197082437594092,,skipped_delta_le_0.01
+vvc,sub01_vs_sub02,linear_deflated_unit_l2,True,0.06641681208308652,,0.07225984128636373,,0.005843029203277214,,skipped_delta_le_0.01

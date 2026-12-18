@@ -1,0 +1,2 @@
+﻿roi,space,k_dim,hopkins_obs,hopkins_null_mean,hopkins_p_vs_gauss,max_abs_kurtosis_obs,kurtosis_null_mean,kurtosis_p_vs_gauss
+vvc,CV_PLS_OOF_K1,1,0.7426575510451773,0.8084734610916117,0.8407960199004975,0.12023912952087645,0.1645083347704736,0.5223880597014925

@@ -1,0 +1,66 @@
+{
+  "script": "stage3_step1_axes.py",
+  "roi": "loc",
+  "pair": "sub01_vs_sub03",
+  "elapsed_sec": 1810.74,
+  "global_rdm_all720_r": 0.05870033430401648,
+  "knn_k5_enrich": 2.0760140530182047,
+  "k_sig_pls_all": 2,
+  "k_robust_pls_592": 2,
+  "k_sig_pls_core_pos_r2": 4,
+  "k_sig_rcca_all": 7,
+  "pls_oos_r_top5": [
+    0.285,
+    0.2663,
+    0.0882,
+    0.0789,
+    0.065
+  ],
+  "rcca_oos_r_top5": [
+    0.3861,
+    0.3149,
+    0.1826,
+    0.158,
+    0.1346
+  ],
+  "rcca_selected_lambdas": [
+    1.0,
+    0.1,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "subset_592_128_checks": [
+    {
+      "dim": "1",
+      "r_all_oof": 0.2818758827869563,
+      "r_labeled_592": 0.25885221227388855,
+      "p_labeled_592": 0.000999000999000999,
+      "r_unlabeled_128": 0.3809263354007661,
+      "p_unlabeled_128": 0.000999000999000999
+    },
+    {
+      "dim": "2",
+      "r_all_oof": 0.25652909582695355,
+      "r_labeled_592": 0.24358967986725746,
+      "p_labeled_592": 0.000999000999000999,
+      "r_unlabeled_128": 0.31460170719600056,
+      "p_unlabeled_128": 0.000999000999000999
+    }
+  ],
+  "heldout_subject": "sub02",
+  "heldout_projection_checks": [
+    {
+      "axis": 1,
+      "heldout_oos_r": 0.36484826019374006,
+      "heldout_oos_r2": 0.1317546453029773,
+      "p_one_sided": 0.000999000999000999
+    },
+    {
+      "axis": 2,
+      "heldout_oos_r": 0.2705024578627256,
+      "heldout_oos_r2": 0.07047276345875975,
+      "p_one_sided": 0.000999000999000999
+    }
+  ]
+}

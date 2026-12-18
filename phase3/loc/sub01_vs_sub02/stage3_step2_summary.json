@@ -1,0 +1,165 @@
+{
+  "script": "stage3_step2_manifold.py",
+  "roi": "loc",
+  "pair": "sub01_vs_sub02",
+  "manifold_significant": false,
+  "manifold_graph_meta": {},
+  "nonlinear_rows": [
+    {
+      "roi": "loc",
+      "pair": "sub01_vs_sub02",
+      "state": "phase1_residual",
+      "unit_l2": false,
+      "linear_rcca_r1": 0.3257338797262188,
+      "linear_p": 0.0033222591362126247,
+      "rbf_kcca_r1": 0.32992667140890203,
+      "rbf_p": 0.0033222591362126247,
+      "delta_rbf_minus_lin": 0.004192791682683217,
+      "delta_p": 0.4152823920265781,
+      "perm_status": "cached_full_perm"
+    },
+    {
+      "roi": "loc",
+      "pair": "sub01_vs_sub02",
+      "state": "linear_deflated",
+      "unit_l2": false,
+      "linear_rcca_r1": 0.09763850176824507,
+      "linear_p": null,
+      "rbf_kcca_r1": 0.09061608647390276,
+      "rbf_p": null,
+      "delta_rbf_minus_lin": -0.007022415294342305,
+      "delta_p": null,
+      "perm_status": "skipped_delta_le_0.01"
+    },
+    {
+      "roi": "loc",
+      "pair": "sub01_vs_sub02",
+      "state": "phase1_residual_unit_l2",
+      "unit_l2": true,
+      "linear_rcca_r1": 0.3229631138400973,
+      "linear_p": 0.006622516556291391,
+      "rbf_kcca_r1": 0.33421975564510664,
+      "rbf_p": 0.006622516556291391,
+      "delta_rbf_minus_lin": 0.011256641805009349,
+      "delta_p": 0.17218543046357615,
+      "perm_status": "ran_150_perms"
+    },
+    {
+      "roi": "loc",
+      "pair": "sub01_vs_sub02",
+      "state": "linear_deflated_unit_l2",
+      "unit_l2": true,
+      "linear_rcca_r1": 0.09270158528555972,
+      "linear_p": null,
+      "rbf_kcca_r1": 0.08793692312597183,
+      "rbf_p": null,
+      "delta_rbf_minus_lin": -0.004764662159587887,
+      "delta_p": null,
+      "perm_status": "skipped_delta_le_0.01"
+    }
+  ],
+  "rbf_diagnosis_rows": [
+    {
+      "roi": "loc",
+      "pair": "sub01_vs_sub02",
+      "state": "phase1_residual",
+      "unit_l2": false,
+      "fold_bws": "[4.0, 4.0, 2.0, 4.0, 4.0]",
+      "fold_lams": "[1.0, 1.0, 1.0, 10.0, 0.01]",
+      "pooled_oof_pearson_r": 0.33120902501436483,
+      "pooled_oof_spearman_rho": 0.31087923266312883,
+      "kurtosis_s1": -0.3314023876111305,
+      "kurtosis_s2": 0.2825371580995939,
+      "corr_abs_score_vs_l2_s1": 0.49308885553765747,
+      "corr_abs_score_vs_l2_s2": 0.6712610134457581
+    },
+    {
+      "roi": "loc",
+      "pair": "sub01_vs_sub02",
+      "state": "linear_deflated",
+      "unit_l2": false,
+      "fold_bws": "[4.0, 4.0, 4.0, 4.0, 4.0]",
+      "fold_lams": "[1.0, 1.0, 0.01, 0.1, 1.0]",
+      "pooled_oof_pearson_r": 0.0773275201126308,
+      "pooled_oof_spearman_rho": 0.09141005930438395,
+      "kurtosis_s1": 0.058354982734995176,
+      "kurtosis_s2": 0.4023228004273558,
+      "corr_abs_score_vs_l2_s1": 0.1798458681792396,
+      "corr_abs_score_vs_l2_s2": 0.07040600135924872
+    },
+    {
+      "roi": "loc",
+      "pair": "sub01_vs_sub02",
+      "state": "phase1_residual_unit_l2",
+      "unit_l2": true,
+      "fold_bws": "[1.0, 1.0, 1.0, 0.5, 4.0]",
+      "fold_lams": "[0.1, 0.01, 1.0, 0.1, 0.01]",
+      "pooled_oof_pearson_r": 0.3360177686496198,
+      "pooled_oof_spearman_rho": 0.3174651507172403,
+      "kurtosis_s1": -0.544767067563904,
+      "kurtosis_s2": -0.19088505674987521,
+      "corr_abs_score_vs_l2_s1": 0.4763378186708354,
+      "corr_abs_score_vs_l2_s2": 0.6300421263258688
+    },
+    {
+      "roi": "loc",
+      "pair": "sub01_vs_sub02",
+      "state": "linear_deflated_unit_l2",
+      "unit_l2": true,
+      "fold_bws": "[4.0, 1.0, 4.0, 4.0, 4.0]",
+      "fold_lams": "[1.0, 1.0, 0.01, 0.1, 0.1]",
+      "pooled_oof_pearson_r": 0.07664406289201825,
+      "pooled_oof_spearman_rho": 0.09914104129573295,
+      "kurtosis_s1": 0.10797445590565813,
+      "kurtosis_s2": 0.7425994443436492,
+      "corr_abs_score_vs_l2_s1": 0.1671736215203509,
+      "corr_abs_score_vs_l2_s2": 0.018038265904960698
+    }
+  ],
+  "knn_linear_deflated": [
+    {
+      "voxel_track": "all_voxels_within_test_fold",
+      "state": "linear_deflated",
+      "k": 3,
+      "observed_overlap": 0.028703703703703703,
+      "null_mean": 0.020976388888888888,
+      "enrichment_ratio": 1.3683815577479088,
+      "z_score": 2.148478729766214,
+      "p_one_sided": 0.02097902097902098,
+      "fdr_q": 0.02097902097902098
+    },
+    {
+      "voxel_track": "all_voxels_within_test_fold",
+      "state": "linear_deflated",
+      "k": 5,
+      "observed_overlap": 0.05222222222222221,
+      "null_mean": 0.03490555555555555,
+      "enrichment_ratio": 1.4961005888906573,
+      "z_score": 4.665921944407837,
+      "p_one_sided": 0.000999000999000999,
+      "fdr_q": 0.001332001332001332
+    },
+    {
+      "voxel_track": "all_voxels_within_test_fold",
+      "state": "linear_deflated",
+      "k": 10,
+      "observed_overlap": 0.09541666666666668,
+      "null_mean": 0.06989597222222221,
+      "enrichment_ratio": 1.3651239639861623,
+      "z_score": 6.878097901522844,
+      "p_one_sided": 0.000999000999000999,
+      "fdr_q": 0.001332001332001332
+    },
+    {
+      "voxel_track": "all_voxels_within_test_fold",
+      "state": "linear_deflated",
+      "k": 20,
+      "observed_overlap": 0.1696527777777778,
+      "null_mean": 0.13987361111111113,
+      "enrichment_ratio": 1.2129005352053936,
+      "z_score": 8.397978008644957,
+      "p_one_sided": 0.000999000999000999,
+      "fdr_q": 0.001332001332001332
+    }
+  ]
+}

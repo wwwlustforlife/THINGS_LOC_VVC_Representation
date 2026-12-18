@@ -1,0 +1,7 @@
+﻿roi,ref_pair,ref_axis,cmp_pair,best_match_axis,max_abs_pearson_r
+loc,sub01_vs_sub02,1,sub01_vs_sub03,1,0.6923
+loc,sub01_vs_sub02,2,sub01_vs_sub03,2,0.3954
+loc,sub01_vs_sub02,1,sub02_vs_sub03,1,0.7106
+loc,sub01_vs_sub02,2,sub02_vs_sub03,2,0.6133
+vvc,sub01_vs_sub02,1,sub01_vs_sub03,1,0.7048
+vvc,sub01_vs_sub02,1,sub02_vs_sub03,1,0.7225

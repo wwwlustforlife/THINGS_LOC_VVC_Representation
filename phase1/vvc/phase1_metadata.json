@@ -1,0 +1,89 @@
+{
+  "stage": "phase1_banded_residual_oos_vvc",
+  "roi": "vvc",
+  "subjects": [
+    "sub01",
+    "sub02",
+    "sub03"
+  ],
+  "created_utc": "2026-12-17T06:25:08.768487+00:00",
+  "elapsed_seconds": 1779.7,
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "numpy_version": "2.4.6",
+  "pandas_version": "2.2.3",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "inputs": {
+    "fmri_path": "/content/drive/MyDrive/THINGS_LOC_Project/artifacts/things_fmri_sub01_sub02_sub03_loc_vvc_v1_train.npz",
+    "fmri_sha256": "11fbdfa7567db6de35e759265d5db9c48160e35214b98c27bfe543c9b065e025",
+    "feat_path": "/content/drive/MyDrive/THINGS_LOC_Project/data/things_720_resnet50_dinov2_features.npz",
+    "feat_sha256": "7190c491c8084b1bb2c432076d483c002b7202404ceb527646a5c44510aa80e7",
+    "sem_path": "/content/drive/MyDrive/THINGS_LOC_Project/artifacts/phase0/things_720_aligned_semantic_matrices.npz",
+    "sem_sha256": "445840b59fc6fefafbaf5650ab475d4e7adcd1a6c27aeabfd1bdc175b139859e"
+  },
+  "model_architecture": {
+    "solver": "pure_numpy_dual_multi_kernel_ridge_banded",
+    "blocks": [
+      "v1",
+      "dinov2",
+      "things53"
+    ],
+    "dinov2_arrays": [
+      "dinov2_block8_cls",
+      "dinov2_last_cls",
+      "dinov2_last_patch_mean"
+    ],
+    "block_scale_modes": {
+      "v1": "zscore",
+      "dinov2": "zscore",
+      "things53": "center_only"
+    },
+    "simplex_steps": 10,
+    "n_simplex_points": 66,
+    "ridge_alphas": [
+      0.01,
+      0.023713737056616554,
+      0.05623413251903491,
+      0.1333521432163324,
+      0.31622776601683794,
+      0.7498942093324559,
+      1.7782794100389228,
+      4.216965034285822,
+      10.0,
+      23.71373705661655,
+      56.23413251903491,
+      133.3521432163324,
+      316.22776601683796,
+      749.8942093324558,
+      1778.2794100389228,
+      4216.965034285822,
+      10000.0,
+      23713.737056616552,
+      56234.13251903491,
+      133352.1432163324,
+      316227.7660168379,
+      749894.2093324559,
+      1778279.410038923,
+      4216965.034285823,
+      10000000.0
+    ],
+    "outer_cv": {
+      "folds": 5,
+      "shuffle": true,
+      "seed": 42
+    },
+    "inner_cv": {
+      "folds": 5,
+      "shuffle": true,
+      "seed_rule": "outer_seed + fold_no"
+    }
+  },
+  "diagnostics": {
+    "fold_block_rdm_corr": {
+      "sub01": -0.031205725445290832,
+      "sub02": -0.03361021672331509,
+      "sub03": -0.02856113973479278
+    },
+    "n_labeled_53": 592,
+    "n_unlabeled_53": 128
+  }
+}
